@@ -7,6 +7,7 @@
 - [Contributing](#contributing)
 - [Code of Conduct](#code-of-conduct)
 - [Usage](#usage)
+  - [Aliases](#aliases)
   - [Functions](#functions)
 - [Hierarchy](#hierarchy)
 - [Author](#author)
@@ -17,9 +18,7 @@
 
 ## Summary
 
-p6df module for Signadot: CLI tools (`signadot`), profile/API key management,
-prompt integration, and helpers for managing sandboxes, route groups, and clusters
-for Kubernetes-native microservice testing.
+TODO: Add a short summary of this module.
 
 ## Contributing
 
@@ -31,30 +30,40 @@ for Kubernetes-native microservice testing.
 
 ## Usage
 
+### Aliases
+
+- `sdrgg` -> `p6df::modules::signadot::routegroup::get`
+- `sdrgl` -> `p6df::modules::signadot::routegroup::list`
+
 ### Functions
 
 #### p6df-signadot
 
 ##### p6df-signadot/init.zsh
 
-- `p6df::modules::signadot::aliases::init()`
-- `p6df::modules::signadot::cluster::list()`
-- `p6df::modules::signadot::deps()`
-- `p6df::modules::signadot::external::brew()`
-- `p6df::modules::signadot::init(_module, dir)`
+- `p6df::modules::signadot::aliases::init(_module, _dir)`
   - Args:
     - _module
-    - dir
-- `p6df::modules::signadot::profile::off()`
-- `p6df::modules::signadot::profile::on(profile, env)`
-  - Args:
-    - profile
-    - env
-- `str str = p6df::modules::signadot::prompt::mod()`
+    - _dir
+- `p6df::modules::signadot::deps()`
+- `p6df::modules::signadot::external::brews()`
+- `str str = p6df::modules::signadot::profile::mod()`
+
+#### p6df-signadot/lib
+
+##### p6df-signadot/lib/cluster.zsh
+
+- `p6df::modules::signadot::cluster::list()`
+
+##### p6df-signadot/lib/routegroup.zsh
+
 - `p6df::modules::signadot::routegroup::get(name)`
   - Args:
     - name
 - `p6df::modules::signadot::routegroup::list()`
+
+##### p6df-signadot/lib/sandbox.zsh
+
 - `p6df::modules::signadot::sandbox::apply(file)`
   - Args:
     - file
@@ -72,9 +81,12 @@ for Kubernetes-native microservice testing.
 .
 ├── init.zsh
 ├── lib
+│   ├── cluster.zsh
+│   ├── routegroup.zsh
+│   └── sandbox.zsh
 └── README.md
 
-2 directories, 2 files
+2 directories, 5 files
 ```
 
 ## Author
