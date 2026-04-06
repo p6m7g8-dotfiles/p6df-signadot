@@ -17,7 +17,11 @@ p6df::modules::signadot::deps() {
 ######################################################################
 #<
 #
-# Function: p6df::modules::signadot::aliases::init()
+# Function: p6df::modules::signadot::aliases::init(_module, _dir)
+#
+#  Args:
+#	_module -
+#	_dir -
 #
 #>
 ######################################################################
@@ -69,117 +73,4 @@ p6df::modules::signadot::profile::mod() {
   p6_return_str "$str"
 }
 
-######################################################################
-#<
-#
-# Function: p6df::modules::signadot::sandbox::list()
-#
-#>
-######################################################################
-p6df::modules::signadot::sandbox::list() {
-
-  p6_run_code "signadot sandbox list"
-
-  p6_return_void
-}
-
-######################################################################
-#<
-#
-# Function: p6df::modules::signadot::sandbox::get(name)
-#
-#  Args:
-#	name -
-#
-#>
-######################################################################
-p6df::modules::signadot::sandbox::get() {
-  local name="$1"
-
-  p6_run_code "signadot sandbox get $name"
-
-  p6_return_void
-}
-
-######################################################################
-#<
-#
-# Function: p6df::modules::signadot::sandbox::apply(file)
-#
-#  Args:
-#	file -
-#
-#>
-######################################################################
-p6df::modules::signadot::sandbox::apply() {
-  local file="$1"
-
-  p6_run_code "signadot sandbox apply -f $file"
-
-  p6_return_void
-}
-
-######################################################################
-#<
-#
-# Function: p6df::modules::signadot::sandbox::delete(name)
-#
-#  Args:
-#	name -
-#
-#>
-######################################################################
-p6df::modules::signadot::sandbox::delete() {
-  local name="$1"
-
-  p6_run_code "signadot sandbox delete $name"
-
-  p6_return_void
-}
-
-######################################################################
-#<
-#
-# Function: p6df::modules::signadot::routegroup::list()
-#
-#>
-######################################################################
-p6df::modules::signadot::routegroup::list() {
-
-  p6_run_code "signadot routegroup list"
-
-  p6_return_void
-}
-
-######################################################################
-#<
-#
-# Function: p6df::modules::signadot::routegroup::get(name)
-#
-#  Args:
-#	name -
-#
-#>
-######################################################################
-p6df::modules::signadot::routegroup::get() {
-  local name="$1"
-
-  p6_run_code "signadot routegroup get $name"
-
-  p6_return_void
-}
-
-######################################################################
-#<
-#
-# Function: p6df::modules::signadot::cluster::list()
-#
-#>
-######################################################################
-p6df::modules::signadot::cluster::list() {
-
-  p6_run_code "signadot cluster list"
-
-  p6_return_void
-}
 
