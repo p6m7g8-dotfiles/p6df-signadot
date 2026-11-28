@@ -51,7 +51,9 @@ p6df::modules::signadot::aliases::init() {
 ######################################################################
 p6df::modules::signadot::external::brews() {
 
-  p6df::core::homebrew::cli::brew::install signadot/signadot-cli/signadot-cli
+  p6df::core::homebrew::cmd::brew tap signadot/tap
+  p6df::core::homebrew::cmd::brew trust signadot/tap
+  p6df::core::homebrew::cli::brew::install signadot/tap/signadot-cli
 
   p6_return_void
 }
